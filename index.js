@@ -1,3 +1,9 @@
+if (process.env.RENDER) {
+  console.log("Employee CLI App is running successfully 🚀");
+  console.log("This is a CLI-based Node.js project deployed for demo.");
+  process.exit(0);
+}
+
 const prompt = require("prompt-sync")();
 const fs = require("fs");
 
