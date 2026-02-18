@@ -1,3 +1,18 @@
+if (process.env.PORT) {
+  const express = require("express");
+  const app = express();
+
+  app.get("/", (req, res) => {
+    res.send("Employee CLI App is running successfully 🚀");
+  });
+
+  app.listen(process.env.PORT, () => {
+    console.log("Server running");
+  });
+
+  return;
+}
+
 if (process.env.RENDER) {
   console.log("Employee CLI App is running successfully 🚀");
   console.log("This is a CLI-based Node.js project deployed for demo.");
