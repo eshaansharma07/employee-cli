@@ -1,30 +1,77 @@
+// ================= RAILWAY DEPLOYMENT MODE =================
 if (process.env.PORT) {
   const express = require("express");
   const app = express();
 
+  const PORT = process.env.PORT || 3000;
+
   app.get("/", (req, res) => {
-    res.send("Employee CLI App is running successfully 🚀");
+    res.send(`
+      <html>
+      <head>
+        <title>Employee CLI Management System</title>
+        <style>
+          body {
+            font-family: Arial;
+            text-align: center;
+            background: #0f172a;
+            color: white;
+            padding-top: 100px;
+          }
+          h1 {
+            color: #38bdf8;
+          }
+          .box {
+            background: #1e293b;
+            padding: 30px;
+            border-radius: 10px;
+            width: 60%;
+            margin: auto;
+            box-shadow: 0 0 10px rgba(0,0,0,0.5);
+          }
+          .tag {
+            color: #22c55e;
+            font-weight: bold;
+          }
+        </style>
+      </head>
+      <body>
+        <div class="box">
+          <h1>🚀 Employee Management CLI System</h1>
+          <p>A Node.js based Command Line Application for managing employee records efficiently.</p>
+          <p class="tag">Live Cloud Deployment Successful ✅</p>
+          <hr>
+          <p><strong>Features:</strong></p>
+          <p>✔ Add Employee</p>
+          <p>✔ View Employee Records</p>
+          <p>✔ Delete Employee</p>
+          <p>✔ JSON-based Local Storage</p>
+          <p>✔ Cloud Hosted using Railway</p>
+          <hr>
+          <p><strong>Tech Stack:</strong></p>
+          <p>Node.js | Express.js | File System (fs) | GitHub | Railway</p>
+          <br>
+          <p>Developed by <strong>Eshaan Sharma</strong></p>
+        </div>
+      </body>
+      </html>
+    `);
   });
 
-  app.listen(process.env.PORT, () => {
-    console.log("Server running");
+  app.listen(PORT, "0.0.0.0", () => {
+    console.log(`Server running on port ${PORT}`);
   });
 
   return;
 }
 
-if (process.env.RENDER) {
-  console.log("Employee CLI App is running successfully 🚀");
-  console.log("This is a CLI-based Node.js project deployed for demo.");
-  process.exit(0);
-}
-
+// ================= CLI MODE =================
 const prompt = require("prompt-sync")();
 const fs = require("fs");
 
 let employees = [];
 
-// Load data from JSON
+// Load employees from JSON
 function loadEmployees() {
   if (fs.existsSync("employees.json")) {
     const data = fs.readFileSync("employees.json");
@@ -32,92 +79,54 @@ function loadEmployees() {
   }
 }
 
-// Save data to JSON
+// Save employees to JSON
 function saveEmployees() {
   fs.writeFileSync("employees.json", JSON.stringify(employees, null, 2));
 }
 
-// CREATE
+// Add employee
 function addEmployee() {
-  const id = prompt("Enter ID: ");
-  const name = prompt("Enter Name: ");
-  const role = prompt("Enter Role: ");
+  const name = prompt("Enter employee name: ");
+  const id = prompt("Enter employee ID: ");
+  const department = prompt("Enter department: ");
 
-  if (!id || !name || !role) {
-    console.log("Invalid input!");
-    return;
-  }
-
-  employees.push({ id, name, role });
+  employees.push({ name, id, department });
   saveEmployees();
+
   console.log("Employee added successfully!");
 }
 
-// READ
+// View employees
 function viewEmployees() {
   console.log("\nEmployee List:");
-  employees.forEach(emp => {
-    console.log(`ID: ${emp.id}, Name: ${emp.name}, Role: ${emp.role}`);
-  });
+  console.log(employees);
 }
 
-// UPDATE
-function updateEmployee() {
-  const id = prompt("Enter ID to update: ");
-
-  const emp = employees.find(e => e.id === id);
-
-  if (!emp) {
-    console.log("Employee not found!");
-    return;
-  }
-
-  emp.name = prompt("Enter new name: ");
-  emp.role = prompt("Enter new role: ");
-
-  saveEmployees();
-  console.log("Employee updated!");
-}
-
-// DELETE
+// Delete employee
 function deleteEmployee() {
-  const id = prompt("Enter ID to delete: ");
-  employees = employees.filter(e => e.id !== id);
+  const id = prompt("Enter employee ID to delete: ");
+  employees = employees.filter(emp => emp.id !== id);
   saveEmployees();
-  console.log("Employee deleted!");
+  console.log("Employee deleted successfully!");
 }
 
-// CLI Menu
+// Menu
 function menu() {
   loadEmployees();
 
   while (true) {
     console.log("\n1. Add Employee");
     console.log("2. View Employees");
-    console.log("3. Update Employee");
-    console.log("4. Delete Employee");
-    console.log("5. Exit");
+    console.log("3. Delete Employee");
+    console.log("4. Exit");
 
-    const choice = prompt("Choose option: ");
+    const choice = prompt("Enter your choice: ");
 
-    switch (choice) {
-      case "1":
-        addEmployee();
-        break;
-      case "2":
-        viewEmployees();
-        break;
-      case "3":
-        updateEmployee();
-        break;
-      case "4":
-        deleteEmployee();
-        break;
-      case "5":
-        return;
-      default:
-        console.log("Invalid choice!");
-    }
+    if (choice == 1) addEmployee();
+    else if (choice == 2) viewEmployees();
+    else if (choice == 3) deleteEmployee();
+    else if (choice == 4) break;
+    else console.log("Invalid choice");
   }
 }
 
