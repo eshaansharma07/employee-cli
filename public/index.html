@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Manager</title>
+</head>
+<body>
+
+<h2>Add Employee</h2>
+
+<form id="empForm">
+    <input type="text" id="name" placeholder="Name" required><br><br>
+    <input type="text" id="role" placeholder="Role" required><br><br>
+    <input type="number" id="salary" placeholder="Salary" required><br><br>
+    <button type="submit">Add Employee</button>
+</form>
+
+<h2>Employees</h2>
+<ul id="empList"></ul>
+
+<script>
+
+const API = "https://employee-cli-production.up.railway.app";
+
+document.getElementById("empForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    await fetch(API + "/addEmployee", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            name: name.value,
+            role: role.value,
+            salary: salary.value
+        })
+    });
+
+    loadEmployees();
+});
+
+async function loadEmployees(){
+    let res = await fetch(API + "/employees");
+    let data = await res.json();
+
+    empList.innerHTML = "";
+
+    data.forEach(emp=>{
+        empList.innerHTML += `<li>${emp.name} - ${emp.role} - ₹${emp.salary}</li>`;
+    });
+}
+
+loadEmployees();
+
+</script>
+
+</body>
+</html>
