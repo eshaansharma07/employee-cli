@@ -2,24 +2,27 @@
 <html>
 <head>
     <title>Employee Manager</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<h2>Add Employee</h2>
+<div class="container">
 
-<form id="empForm">
-    <input type="text" id="name" placeholder="Name" required><br><br>
-    <input type="text" id="role" placeholder="Role" required><br><br>
-    <input type="number" id="salary" placeholder="Salary" required><br><br>
-    <button type="submit">Add Employee</button>
-</form>
+    <h2>Add Employee</h2>
 
-<h2>Employees</h2>
-<ul id="empList"></ul>
+    <form id="empForm">
+        <input type="text" id="name" placeholder="Name" required><br>
+        <input type="text" id="role" placeholder="Role" required><br>
+        <input type="number" id="salary" placeholder="Salary" required><br>
+        <button type="submit">Add Employee</button>
+    </form>
+
+    <h2>Employees</h2>
+    <ul id="empList"></ul>
+
+</div>
 
 <script>
-
-const API = "";
 
 document.getElementById("empForm").addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -28,9 +31,9 @@ document.getElementById("empForm").addEventListener("submit", async (e) => {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-            name: name.value,
-            role: role.value,
-            salary: salary.value
+            name: document.getElementById("name").value,
+            role: document.getElementById("role").value,
+            salary: document.getElementById("salary").value
         })
     });
 
@@ -41,6 +44,7 @@ async function loadEmployees(){
     let res = await fetch("/employees");
     let data = await res.json();
 
+    let empList = document.getElementById("empList");
     empList.innerHTML = "";
 
     data.forEach(emp=>{
