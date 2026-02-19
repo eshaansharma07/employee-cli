@@ -19,12 +19,12 @@
 
 <script>
 
-const API = "https://employee-cli-production.up.railway.app";
+const API = "";
 
 document.getElementById("empForm").addEventListener("submit", async (e) => {
     e.preventDefault();
 
-    await fetch(API + "/addEmployee", {
+    await fetch("/addEmployee", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -38,7 +38,7 @@ document.getElementById("empForm").addEventListener("submit", async (e) => {
 });
 
 async function loadEmployees(){
-    let res = await fetch(API + "/employees");
+    let res = await fetch("/employees");
     let data = await res.json();
 
     empList.innerHTML = "";
